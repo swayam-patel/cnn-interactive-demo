@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive CNN Operations Visualizer</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1>CNN Operations Visualizer</h1>
+            <p>Interactive visualization of Convolution, Pooling, and Normalization</p>
+        </header>
+
+        <!-- Navigation -->
+        <nav class="operation-nav">
+            <button class="nav-btn active" data-operation="convolution">Convolution</button>
+            <button class="nav-btn" data-operation="pooling">Pooling</button>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="content">
+            <!-- Convolution Section -->
+            <section id="convolution" class="operation-section active">
+                <div class="section-title">
+                    <h2>Convolution Operation</h2>
+                    <p>See how filters slide across the input to extract features</p>
+                </div>
+
+                <div class="operation-layout">
+                    <div class="layout-left">
+                        <div class="matrices-section primary-viz">
+                            <div class="matrices-grid">
+                                <div class="matrix-box">
+                                    <h3>Input Matrix</h3>
+                                    <table id="conv-input-table" class="matrix-table"></table>
+                                </div>
+                                <div class="matrix-box">
+                                    <h3>Filter</h3>
+                                    <table id="conv-filter-table" class="matrix-table"></table>
+                                </div>
+                                <div class="matrix-box">
+                                    <h3>Output</h3>
+                                    <table id="conv-output-table" class="matrix-table"></table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="layout-right">
+                        <div class="controls-panel">
+                            <div class="control-group">
+                                <label>Input Size</label>
+                                <div class="input-group">
+                                    <input type="range" id="conv-input-size" min="5" max="10" value="5" class="slider">
+                                    <span id="conv-input-display">5x5</span>
+                                </div>
+                            </div>
+
+                            <div class="control-group">
+                                <label>Filter Size</label>
+                                <div class="input-group">
+                                    <input type="range" id="conv-filter-size" min="2" max="4" value="3" class="slider">
+                                    <span id="conv-filter-display">3x3</span>
+                                </div>
+                            </div>
+
+                            <div class="control-group">
+                                <label>Padding</label>
+                                <div class="input-group">
+                                    <input type="range" id="conv-padding" min="0" max="3" value="0" class="slider">
+                                    <span id="conv-padding-display">0</span>
+                                </div>
+                            </div>
+
+                            <div class="control-group">
+                                <label>Stride</label>
+                                <div class="input-group">
+                                    <input type="range" id="conv-stride" min="1" max="3" value="1" class="slider">
+                                    <span id="conv-stride-display">1</span>
+                                </div>
+                            </div>
+
+                            <div class="control-group">
+                                <label>Dilation</label>
+                                <div class="input-group">
+                                    <input type="range" id="conv-dilation" min="1" max="3" value="1" class="slider">
+                                    <span id="conv-dilation-display">1</span>
+                                </div>
+                            </div>
+
+                            <div class="control-group">
+                                <label>Speed</label>
+                                <div class="input-group">
+                                    <input type="range" id="conv-speed" min="100" max="2000" step="100" value="800"
+                                        class="slider">
+                                    <span id="conv-speed-display">800ms</span>
+                                </div>
+                            </div>
+
+                            <div class="animation-controls">
+                                <button class="animate-btn" id="conv-play-pause">
+                                    <span id="conv-play-text">▶ Play</span>
+                                </button>
+                                <button class="animate-btn stop" id="conv-stop">
+                                    <span>⏹ Reset</span>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="formula-panel">
+                            <h4>Convolution Formula:</h4>
+                            <p id="conv-formula-display">Output_Size = ⌊(Input - Dilation×(Filter - 1) + 2×Padding) /
+                                Stride⌋ + 1</p>
+                        </div>
+                        <div class="calculation-panel">
+                            <h4>Current Calculation:</h4>
+                            <div id="conv-calculation-display" class="calculation-display">
+                                <p>Position: --</p>
+                                <p>Values: --</p>
+                                <p>Result: --</p>
+                            </div>
+                        </div>
+                        <div class="calculations-history">
+                            <h4>All Calculations Log:</h4>
+                            <div id="conv-calculations-log" class="calculations-log">
+                                <p>Run animation to see calculations...</p>
+                            </div>
+                        </div>
+                        <div class="info-panel">
+                            <h4>Output Dimensions:</h4>
+                            <p id="conv-output-dims">Output: 3x3 (9 elements)</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Pooling Section -->
+            <section id="pooling" class="operation-section">
+                <div class="section-title">
+                    <h2>Pooling Operation</h2>
+                    <p>See how pooling reduces spatial dimensions and extracts key features</p>
+                </div>
+
+                <div class="operation-layout">
+                    <div class="layout-left">
+                        <div class="matrices-section primary-viz">
+                            <div class="matrices-grid">
+                                <div class="matrix-box">
+                                    <h3>Input Matrix</h3>
+                                    <table id="pool-input-table" class="matrix-table"></table>
+                                </div>
+                                <div class="matrix-box">
+                                    <h3>Output</h3>
+                                    <table id="pool-output-table" class="matrix-table"></table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="layout-right">
+                        <div class="controls-panel">
+                            <div class="control-group">
+                                <label>Input Size</label>
+                                <div class="input-group">
+                                    <input type="range" id="pool-input-size" min="5" max="10" value="6" class="slider">
+                                    <span id="pool-input-display">6x6</span>
+                                </div>
+                            </div>
+
+                            <div class="control-group">
+                                <label>Pool Size</label>
+                                <div class="input-group">
+                                    <input type="range" id="pool-size" min="2" max="4" value="2" class="slider">
+                                    <span id="pool-size-display">2x2</span>
+                                </div>
+                            </div>
+
+                            <div class="control-group">
+                                <label>Pool Type</label>
+                                <div class="input-group">
+                                    <select id="pool-type">
+                                        <option value="max">Max Pooling</option>
+                                        <option value="avg">Average Pooling</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="control-group">
+                                <label>Stride</label>
+                                <div class="input-group">
+                                    <input type="range" id="pool-stride" min="1" max="3" value="2" class="slider">
+                                    <span id="pool-stride-display">2</span>
+                                </div>
+                            </div>
+
+                            <div class="control-group">
+                                <label>Speed</label>
+                                <div class="input-group">
+                                    <input type="range" id="pool-speed" min="100" max="2000" step="100" value="800"
+                                        class="slider">
+                                    <span id="pool-speed-display">800ms</span>
+                                </div>
+                            </div>
+
+                            <div class="animation-controls">
+                                <button class="animate-btn" id="pool-play-pause">
+                                    <span id="pool-play-text">▶ Play</span>
+                                </button>
+                                <button class="animate-btn stop" id="pool-stop">
+                                    <span>⏹ Reset</span>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="calculation-panel">
+                            <h4>Current Pooling Operation:</h4>
+                            <div id="pool-calculation-display" class="calculation-display">
+                                <p>Position: --</p>
+                                <p>Window Values: --</p>
+                                <p>Result: --</p>
+                            </div>
+                        </div>
+                        <div class="calculations-history">
+                            <h4>All Pooling Operations Log:</h4>
+                            <div id="pool-calculations-log" class="calculations-log">
+                                <p>Run animation to see pooling operations...</p>
+                            </div>
+                        </div>
+                        <div class="info-panel">
+                            <h4>Output Dimensions:</h4>
+                            <p id="pool-output-dims">Output: 3x3 (9 elements)</p>
+                            <p id="pool-info">Max Pooling: Takes the maximum value in each pool window</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Built to showcase CNN fundamentals | © 2026 Machine Learning Demo</p>
+        </footer>
+    </div>
+
+    <script src="convolution.js"></script>
+    <script src="pooling.js"></script>
+    <script src="app.js"></script>
+</body>
+
+</html>

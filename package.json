@@ -1,0 +1,27 @@
+{
+  "name": "cnn-interactive-visualizer",
+  "version": "1.0.0",
+  "description": "Interactive visualization of CNN operations: Convolution, Pooling, and Normalization",
+  "main": "index.html",
+  "scripts": {
+    "start": "open index.html",
+    "serve": "python3 -m http.server 8000"
+  },
+  "keywords": [
+    "CNN",
+    "Convolution",
+    "Pooling",
+    "Normalization",
+    "Deep Learning",
+    "Machine Learning",
+    "Interactive",
+    "Visualization",
+    "Education"
+  ],
+  "author": "Your Name",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/username/cnn-visualizer.git"
+  }
+}
